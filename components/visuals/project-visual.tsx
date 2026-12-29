@@ -1,17 +1,20 @@
 "use client";
 
-export function ProjectVisual({ project }: { project: "flagship" | "kutira" | "health" }) {
+import type { ProjectVisualKind } from "@/types/portfolio";
+
+export function ProjectVisual({ project }: { project: Exclude<ProjectVisualKind, "booklens"> | "flagship" }) {
   const dots = 8;
   const healthStages = ["Data", "Organize", "Manage", "Access"];
+  const isMockInterview = project === "flagship" || project === "mock-interview";
 
   // Custom colors and gradients for each project
-  const bgStyle = project === "flagship" 
+  const bgStyle = isMockInterview
     ? "bg-[#080d19] sm:min-h-[380px] lg:min-h-full flex flex-col justify-between p-6 sm:p-8" 
     : project === "health"
     ? "bg-[radial-gradient(circle_at_75%_25%,rgba(99,102,241,.17),transparent_22%),linear-gradient(135deg,#0a122c,#050917)]"
     : "bg-[radial-gradient(circle_at_75%_25%,rgba(91,223,218,.17),transparent_18%),linear-gradient(135deg,#111b2a,#0a101d)]";
 
-  if (project === "flagship") {
+  if (isMockInterview) {
     const workflowStages = [
       {
         num: "01",

@@ -1,3 +1,17 @@
+export type ProjectMetric = {
+  label: string;
+  value: string;
+  detail?: string;
+  highlight?: boolean;
+};
+
+export type ProjectEnsembleWeight = {
+  label: string;
+  percentage: number;
+};
+
+export type ProjectVisualKind = "booklens" | "mock-interview" | "kutira" | "health";
+
 export type Project = {
   id: string;
   number: string;
@@ -6,7 +20,10 @@ export type Project = {
   description: string;
   capabilities: string[];
   technologies: string[];
-  variant: "flagship" | "standard";
+  variant: "flagship" | "featured" | "standard";
+  visual?: ProjectVisualKind;
+  metrics?: ProjectMetric[];
+  ensembleWeights?: ProjectEnsembleWeight[];
   featured?: boolean;
   projectUrl?: string;
   githubUrl?: string;

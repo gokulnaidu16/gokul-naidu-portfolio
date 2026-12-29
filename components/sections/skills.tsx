@@ -12,7 +12,7 @@ export function Skills() {
             Technologies and concepts that support my current AI/ML exploration and software development.
           </SectionHeading>
         </SectionReveal>
-        <div className="grid gap-5 lg:grid-cols-[1.35fr_.9fr_.9fr]">
+        <div className="grid gap-5 md:grid-cols-2">
           {skillGroups.map((group, index) => (
             <SectionReveal key={group.name} delay={index * .08}>
               <article className={`h-full border p-7 ${group.emphasis ? "border-indigo-300/25 bg-[radial-gradient(circle_at_85%_0%,rgba(98,114,255,.17),transparent_30%),#0d1525]" : "border-white/10 bg-white/[.025]"}`}>
